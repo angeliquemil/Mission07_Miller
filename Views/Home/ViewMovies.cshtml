@@ -1,0 +1,52 @@
+<!--Display movie collection page-->
+
+@model List<Movie>
+
+@{
+    ViewData["Title"] = "All Movies";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">🎬 Movie Collection</h2>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>Category</th>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Director</th>
+            <th>Rating</th>
+            <th>Edited</th>
+            <th>Lent To</th>
+            <th>Copied to Plex</th>
+            <th>Notes</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+         <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td>@x.Category.CategoryName</td>
+                <td>@x.Title</td>
+                <td>@x.Year</td>
+                <td>@x.Director</td>
+                <td>@x.Rating</td>
+                <td>@(x.Edited ? "Yes" : "No")</td>
+                <td>@(string.IsNullOrEmpty(x.LentTo) ? "N/A" : x.LentTo)</td>
+                <td>@(x.CopiedToPlex ? "Yes" : "No")</td>
+                <td>@(string.IsNullOrEmpty(x.Notes) ? "N/A" : x.Notes)</td>
+                <td>
+                    <a asp-controller="Home" asp-action="EditMovie" asp-route-id="@x.MovieId" class="btn btn-warning btn-sm">✏️ Edit</a>
+                    <form asp-controller="Home" asp-action="DeleteMovie" asp-route-id="@x.MovieId" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this movie?')">🗑 Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody> 
+    </table> 
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">🏠 Back to Home</a>
+</div>
